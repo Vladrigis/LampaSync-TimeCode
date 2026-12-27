@@ -1,9 +1,10 @@
-/* Lampa Timecode Sync 0.1.0 (ES5) */
+/* Lampa Timecode Sync 0.1.1 (ES5) */
 (function () {
   'use strict';
   if (window.tcsync_loaded) return;
   window.tcsync_loaded = true;
 
+  var DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbxtIqTEPL1SH8z_Liqlg60rEZRwv5kyzWgt3UbqXFpVYy5iCLPjTiMaqyr4LmZMkz3opg/exec';
   var busy = false, applying = false;
 
   function read(name) { return Lampa.Storage.get(name, '{}') || {}; }
@@ -33,7 +34,7 @@
   }
 
   function sync() {
-    var url = String(Lampa.Storage.get('tcsync_url', '') || '').trim();
+    var url = String(Lampa.Storage.get('tcsync_url', '') || '').trim() || DEFAULT_URL;
     var key = String(Lampa.Storage.get('tcsync_key', '') || '').trim();
     if (busy || !url || !key) return;
 
@@ -80,7 +81,7 @@
       name: 'Синхронизация тайм-кодов',
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'
     });
-    [['tcsync_url', 'Адрес скрипта (/exec)'], ['tcsync_key', 'Секретный ключ']].forEach(function (f) {
+    [['tcsync_url', 'Свой адрес скрипта (можно не заполнять)'], ['tcsync_key', 'Секретный ключ']].forEach(function (f) {
       Lampa.SettingsApi.addParam({
         component: 'tcsync',
         param: { name: f[0], type: 'input', values: '', 'default': '' },
